@@ -1,0 +1,35 @@
+:root{
+  --color-primary-navy:#172554;
+  --color-secondary-navy:#1E3A8A;
+  --color-teal:#0D9488;
+  --color-accent-amber:#F59E0B;
+  --color-background:#F8FAFC;
+  --color-surface:#FFFFFF;
+  --color-text:#0F172A;
+  --color-text-secondary:#64748B;
+  --color-border:#E2E8F0;
+  --color-success:#15803D;
+  --color-warning:#D97706;
+  --color-error:#DC2626;
+  --color-information:#0284C7;
+  --tint-navy:#EEF2FB;
+  --tint-teal:#CCFBF1;
+  --tint-success:#DCFCE7;
+  --tint-warning:#FEF3C7;
+  --tint-error:#FEE2E2;
+  --tint-info:#E0F2FE;
+  --on-teal:#115E59;
+  --on-success:#15803D;
+  --on-warning:#92400E;
+  --on-error:#991B1B;
+  --on-info:#075985;
+  --radius-input:14px;
+  --radius-button:14px;
+  --radius-card:16px;
+  --radius-sheet:24px;
+  --radius-pill:999px;
+  --font:Inter,"Noto Sans Bengali",system-ui,sans-serif;
+  --space:4px;
+  --button-h:52px;
+  --input-h:52px;
+}
