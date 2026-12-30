@@ -3,7 +3,7 @@ from pathlib import Path
 import server
 class AdminTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory(); server.DB=Path(self.tmp.name)/'test.db'; server.init()
+        self.tmp=tempfile.TemporaryDirectory(ignore_cleanup_errors=True); server.DB=Path(self.tmp.name)/'test.db'; server.init()
     def tearDown(self): self.tmp.cleanup()
     def test_user(self):
         with server.connect() as c: server.action(c,'users','U-01','Blocked','test','admin')
