@@ -4,7 +4,7 @@ from datetime import date
 import server,onboarding as o,marketplace as m
 class LiveApp(unittest.TestCase):
  def test_session_chat_stream(self):
-  with tempfile.TemporaryDirectory() as tmp:
+  with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
    old=server.DB;server.DB=Path(tmp)/'db';server.init()
    try:
     with server.connect() as c:

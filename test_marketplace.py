@@ -4,7 +4,7 @@ from datetime import date
 import server,onboarding as o,marketplace as m
 class Marketplace(unittest.TestCase):
  def test_workflow(self):
-  with tempfile.TemporaryDirectory() as tmp:
+  with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
    server.DB=Path(tmp)/'db';server.init()
    with server.connect() as c:
     f={k:'Example' for k in o.REQUIRED};f.update(birth='1990-01-01',phone='01700000000',category='Electrician',experience='5',rate='500',rate_type='Hourly',nid='1234567890',payment='bKash')
