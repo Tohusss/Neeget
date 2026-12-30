@@ -3,7 +3,7 @@ from pathlib import Path
 import server,onboarding as o
 class Onboarding(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory(); server.DB=Path(self.tmp.name)/'db'; server.init()
+  self.tmp=tempfile.TemporaryDirectory(ignore_cleanup_errors=True); server.DB=Path(self.tmp.name)/'db'; server.init()
   self.body={'fields':{k:'Example' for k in o.REQUIRED},'consent':True,'documents':{k:base64.b64encode(b'\x89PNG\r\n\x1a\nmock').decode() for k in ('photo','nid_front','nid_back','selfie')}}
   self.body['fields'].update(birth='1990-01-01',phone='01700000000',category='Electrician',experience='5',rate='500',rate_type='Hourly',nid='1234567890',payment='bKash')
  def tearDown(self): self.tmp.cleanup()
