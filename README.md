@@ -1,5 +1,7 @@
 # Neeget
 
+[![CI/CD](https://github.com/Tohusss/Neeget/actions/workflows/ci.yml/badge.svg)](https://github.com/Tohusss/Neeget/actions/workflows/ci.yml)
+
 A full-stack service marketplace that connects customers with local service providers, with provider onboarding, bookings, live chat and an admin workspace. The backend uses only the Python standard library and SQLite, so there is nothing to install with pip.
 
 ![Neeget home page](docs/screenshots/home.png)
@@ -48,6 +50,21 @@ Open http://127.0.0.1:8000. The admin username is `admin` unless you set `NEEGET
 ```powershell
 python -m unittest
 ```
+
+## Run with Docker
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+docker compose up --build -d
+docker compose ps
+```
+
+Set your own password (12+ characters) in `.env`, then open http://localhost:8000. The database is kept in the `neeget-data` volume. `docker compose down` stops the app and keeps the data; `docker compose down -v` also deletes the data.
+
+## CI/CD
+
+Every push to `main` and every pull request runs the unit tests, builds the Docker image and smoke tests the running container. A push to `main` then publishes the image to GitHub Container Registry, tagged `latest` and with the commit SHA. The image is published only; it is not deployed to a server.
 
 ## Project structure
 

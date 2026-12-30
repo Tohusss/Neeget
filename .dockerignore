@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+data/
+**/__pycache__/
+*.sqlite3
+*.db
+*.log
+test_*.py
+demo_accounts.py

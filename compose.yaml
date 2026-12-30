@@ -1,0 +1,15 @@
+services:
+  neeget:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NEEGET_USER: ${NEEGET_USER:-admin}
+      NEEGET_PASSWORD: ${NEEGET_PASSWORD:?Set NEEGET_PASSWORD in the .env file}
+    volumes:
+      # Keeps the SQLite database when the container is replaced.
+      - neeget-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  neeget-data:
