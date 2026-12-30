@@ -1,0 +1,61 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run tests
+        run: python -m unittest -v
+
+  docker:
+    name: Build, smoke test and publish image
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t neeget:ci .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name neeget -p 8000:8000 \
+            -e NEEGET_PASSWORD="$(openssl rand -hex 16)" neeget:ci
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/
+          # The admin API must refuse a visitor who is not signed in.
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/state)
+          test "$code" = "401"
+
+      - name: Container logs
+        if: failure()
+        run: docker logs neeget
+
+      # Only a push to main publishes. Pull requests stop after the smoke test.
+      - name: Publish to GitHub Container Registry
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in latest "$GITHUB_SHA"; do
+            docker tag neeget:ci "$image:$tag"
+            docker push "$image:$tag"
+          done

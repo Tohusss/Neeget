@@ -1,4 +1,7 @@
 # Neeget — server-backed admin workspace
+
+[![CI/CD](https://github.com/Tohusss/Neeget/actions/workflows/ci.yml/badge.svg)](https://github.com/Tohusss/Neeget/actions/workflows/ci.yml)
+
 Python 3.10+ and SQLite (standard library, no pip dependencies). From the extracted folder in PowerShell:
 
 ```powershell
@@ -39,3 +42,18 @@ python server.py
 ```
 
 Copy the generated provider ID and key privately. Open Marketplace.html, create a customer account, book Demo Electrician, and open Messages. Use a separate browser profile or incognito for the provider login. Do not use the demo script on a real database. Backend automated tests pass; browser automation was blocked by the environment. Cloudflare delivery has not been verified.
+
+## Run with Docker
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+docker compose up --build -d
+docker compose ps
+```
+
+Set your own password (12+ characters) in `.env`, then open http://localhost:8000. The database is kept in the `neeget-data` volume. `docker compose down` stops the app and keeps the data; `docker compose down -v` also deletes the data.
+
+## CI/CD
+
+Every push to `main` and every pull request runs the unit tests, builds the Docker image and smoke tests the running container. A push to `main` then publishes the image to GitHub Container Registry, tagged `latest` and with the commit SHA. The image is published only; it is not deployed to a server.
